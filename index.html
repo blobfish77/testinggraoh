@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graphing Calculator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+    <script src="https://cdn.plot.ly/plotly-2.24.1.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Graphing Calculator</h1>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="card">
+                    <h3>Function Input</h3>
+                    <p class="hint">Enter a function (e.g., <code>sin(x) * x</code> or <code>x^2</code>)</p>
+                    <input type="text" id="functionInput" value="sin(x)" placeholder="y = ...">
+                </div>
+
+                <div class="grid">
+                    <div class="card">
+                        <h3>X Range</h3>
+                        <div class="input-group">
+                            <label>Min</label>
+                            <input type="number" id="xMin" value="-10">
+                        </div>
+                        <div class="input-group">
+                            <label>Max</label>
+                            <input type="number" id="xMax" value="10">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Y Range</h3>
+                        <div class="input-group">
+                            <label>Min</label>
+                            <input type="number" id="yMin" value="-10">
+                        </div>
+                        <div class="input-group">
+                            <label>Max</label>
+                            <input type="number" id="yMax" value="10">
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Step Size</h3>
+                        <div class="input-group">
+                            <label>Step</label>
+                            <input type="number" id="stepSize" value="0.1" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Max Points</label>
+                            <input type="number" id="resolution" min="10" max="5000" value="500">
+                        </div>
+
+                    </div>
+                </div>
+
+                <button id="plotBtn" class="primary-btn">Update Graph & Table</button>
+                <button id="resetZoomBtn" class="secondary-btn">Reset Zoom</button>
+            </div>
+
+            <div class="display-section">
+                <div id="plotArea" class="plot-container"></div>
+                <div class="table-container">
+                    <h3>Data Table</h3>
+                    <div class="table-wrapper">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>x</th>
+                                    <th>y</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
